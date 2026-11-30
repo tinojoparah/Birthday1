@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#321722">
+<title>Happy Birthday, Katyayni! </title>
+<style>
+:root{--wine:#842b48;--rose:#d97891;--cream:#f7e9d1;--ink:#43251f;--gold:#d7b477}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#29131f;color:#fff2e6;font-family:Georgia,serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+#login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#81435e,#321722 70%);display:grid;place-items:center;padding:22px;transition:opacity .8s,visibility .8s}
+#login.hide{opacity:0;visibility:hidden;pointer-events:none}
+.login-card{width:min(440px,100%);text-align:center;padding:34px 25px 30px;border:1px solid #f2c8b477;border-radius:28px;background:#fff0df12;backdrop-filter:blur(12px);box-shadow:0 25px 80px #10070b88}
+.login-flower{width:145px;max-width:45%;filter:drop-shadow(0 10px 18px #1c091c66);animation:float 4s ease-in-out infinite}
+.login-card h1{font-size:clamp(2.5rem,10vw,4rem);font-weight:400;font-style:italic;color:#ffe1d4;margin:10px 0}
+.login-card p{color:#f2d8d2;line-height:1.6}
+.login-card input{width:100%;padding:15px;border:1px solid #f1c9c4;border-radius:14px;background:#fff8ef;color:#492735;text-align:center;font-size:1.1rem;letter-spacing:.1em;outline:none;margin:10px 0}
+.primary{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#f4b2bd,#b54b6c);color:#391725;font-weight:bold;box-shadow:0 8px 25px #16081155;transition:transform .2s,filter .2s}
+.primary:active{transform:scale(.96)}.error{min-height:22px;color:#ffd2d8;font-size:.9rem}
+.hero{min-height:90svh;display:grid;place-items:center;text-align:center;padding:60px 20px 90px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#82435e 0,#492337 45%,#29131f 78%)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,#f9d7b322,transparent 22%),radial-gradient(circle at 85% 70%,#e88ca622,transparent 25%);z-index:-1}
+.hero-inner{max-width:760px}.eyebrow{text-transform:uppercase;letter-spacing:.28em;color:#f4c6b6;font-size:.72rem}
+.hero h1{font-size:clamp(3.1rem,11vw,7rem);font-weight:400;font-style:italic;line-height:.95;margin:18px 0;color:#ffe8dc;text-shadow:0 8px 30px #190b16}
+.hero h1 span{display:block;color:#f5b4c4}.hero p{font-size:clamp(1rem,3vw,1.25rem);line-height:1.7;color:#f4ded6}
+.hero-art{width:min(390px,80vw);max-height:240px;object-fit:contain;filter:drop-shadow(0 15px 20px #170b19aa);margin-top:15px}
+.down{display:inline-block;margin-top:22px;color:#ffe1d4;text-decoration:none;letter-spacing:.14em;font-size:.8rem}
+.section{padding:76px 18px;position:relative;text-align:center}.section h2{font-size:clamp(2rem,7vw,3.5rem);font-weight:400;font-style:italic;margin:0 0 12px}.sub{color:#e8c6c5;line-height:1.6;max-width:620px;margin:0 auto 28px}
+.balloon-zone{min-height:310px;max-width:850px;margin:20px auto 0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,25px);flex-wrap:wrap;padding:10px}
+.balloon{width:clamp(68px,15vw,105px);height:clamp(88px,19vw,135px);border:0;border-radius:52% 48% 48% 52%/58% 58% 42% 42%;position:relative;box-shadow:inset -12px -12px 20px #4b102c55,inset 10px 9px 17px #fff5;animation:balloonFloat 3s ease-in-out infinite;transition:transform .2s}
+.balloon:after{content:"";position:absolute;left:50%;bottom:-18px;width:1px;height:45px;background:#e8c9c7;opacity:.8}
+.balloon:nth-child(3n+1){background:linear-gradient(130deg,#f5a9ba,#a92f60)}.balloon:nth-child(3n+2){background:linear-gradient(130deg,#d9b8ef,#8053a0)}.balloon:nth-child(3n){background:linear-gradient(130deg,#ffe0a1,#c17b45)}
+.balloon:nth-child(2n){animation-delay:-1.3s}.balloon:active{transform:scale(.9)}
+@keyframes balloonFloat{50%{translate:0 -14px;rotate:3deg}}
+.burst{position:absolute;pointer-events:none;font-size:1.4rem;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(130deg);opacity:0}}
+.message-pop{min-height:38px;color:#ffd8e0;font-size:1.08rem;font-style:italic;margin:0 auto}
+.gallery{background:linear-gradient(180deg,#301723,#482337 50%,#301723)}
+.slider{width:min(760px,100%);margin:28px auto 0;position:relative;min-height:390px;display:grid;place-items:center}
+.slide{display:none;width:100%;height:clamp(300px,65vw,520px);align-items:center;justify-content:center;animation:fade .7s}
+.slide.active{display:flex}.slide img{max-width:90%;max-height:100%;object-fit:contain;filter:drop-shadow(0 20px 30px #14091188)}
+@keyframes fade{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.slider-controls{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:12px}.round{border:1px solid #efc7d0;background:#fff1;color:#fff;border-radius:50%;width:46px;height:46px;font-size:1.25rem}
+.dots{display:flex;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#ffffff55}.dot.on{background:#ffd3df;transform:scale(1.35)}
+.cake-section{background:radial-gradient(ellipse at 50% 60%,#78415a,#321722 72%)}
+.cake-wrap{width:min(420px,90vw);height:320px;margin:10px auto 18px;position:relative;perspective:700px}
+.cake{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);width:270px;height:145px}
+.cake-top{position:absolute;top:0;left:0;width:270px;height:76px;border-radius:50%;background:radial-gradient(ellipse,#ffe0d7 0 45%,#e6a1a8 70%,#a84a62 100%);border:3px solid #f8c8c3;z-index:2}
+.cake-body{position:absolute;top:37px;left:0;width:270px;height:105px;border-radius:0 0 28px 28px;background:linear-gradient(90deg,#7d2949,#e9a0a3 30%,#b84d6a 75%,#69223e);box-shadow:inset 0 -15px 0 #5c2038,0 22px 30px #150a17aa}
+.icing{position:absolute;z-index:3;top:36px;left:0;width:270px;height:34px;border-radius:0 0 50% 50%;background:#ffe4dc;clip-path:polygon(0 0,100% 0,100% 45%,92% 100%,84% 42%,74% 100%,63% 40%,52% 100%,42% 42%,30% 100%,19% 42%,9% 100%,0 50%)}
+.candle{position:absolute;z-index:5;bottom:100px;left:50%;width:12px;height:72px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff1cf 0 7px,#c34c68 7px 13px);transform:translateX(-50%);box-shadow:0 0 8px #fff7}
+.flame{position:absolute;top:-28px;left:50%;width:18px;height:28px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 70%,#fff7a5 0 15%,#ffb43e 42%,#f45b2d 72%,transparent 74%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 10px #ffad39);animation:flicker .18s infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) scale(.82,1.12) rotate(5deg)}}
+.cake.out .flame{display:none}.smoke{display:none;position:absolute;top:-34px;left:50%;color:#ddd;animation:smoke 1.4s forwards}.cake.out .smoke{display:block}
+@keyframes smoke{to{transform:translate(-18px,-45px) scale(2);opacity:0}}
+.cake-note{color:#f5d4d5;min-height:30px}
+.game-section{background:linear-gradient(180deg,#321722,#24111b)}
+.game-card{width:min(720px,100%);margin:25px auto 0;padding:18px;border:1px solid #e9b7c766;border-radius:25px;background:#fff0df0b;box-shadow:0 20px 55px #16081155}
+.scoreline{display:flex;justify-content:space-between;align-items:center;color:#ffe0e3;margin-bottom:12px}
+#gameCanvas{display:block;width:100%;height:330px;border-radius:17px;background:linear-gradient(#50334d,#281d35);touch-action:none}
+.game-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}.game-help{font-size:.9rem;color:#e8c6cf;line-height:1.55}
+#letterArea{display:none;padding:70px 16px 100px;background:#29131f}#letterArea.show{display:block;animation:fade .9s}
+.paper{width:min(820px,100%);margin:auto;padding:clamp(28px,6vw,65px) clamp(22px,7vw,70px);color:var(--ink);background:radial-gradient(ellipse at 5% 5%,#b88b5b33,transparent 30%),radial-gradient(ellipse at 95% 95%,#b88b5b33,transparent 30%),linear-gradient(120deg,#fbf0dc,#ead4b2);box-shadow:0 25px 70px #120910aa;position:relative;border:1px solid #c5a078}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid #a77c533b;pointer-events:none}
+.paper>*{position:relative}.paper h2{text-align:center;font-size:clamp(2.2rem,7vw,4rem);font-weight:400;font-style:italic;color:#76263d;margin:5px 0 8px}.paper .caption{text-align:center;letter-spacing:.16em;color:#91684d;margin-bottom:32px;font-size:.8rem}.paper p{font-size:clamp(1rem,2.3vw,1.12rem);line-height:1.85;margin:0 0 1.15rem}.paper strong{color:#8d2c4b}.paper .closing{text-align:center;font-style:italic;font-size:1.25rem;color:#842b48;margin-top:30px}
+footer{text-align:center;padding:25px;color:#eac7ce;font-size:.85rem}
+@keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}
+@media(max-width:600px){.section{padding:58px 13px}.balloon-zone{min-height:280px;gap:10px}.slider{min-height:310px}.slide{height:330px}.cake-wrap{transform:scale(.88);transform-origin:top center;margin-bottom:-20px}#gameCanvas{height:300px}.game-card{padding:12px}.paper{padding:32px 23px}.hero{min-height:82svh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+.paper p{opacity:0;transform:translateY(22px);transition:opacity .85s ease,transform .85s ease}
+.paper p.in-view{opacity:1;transform:translateY(0)}
+.paper h2,.paper .caption{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.paper h2.in-view,.paper .caption.in-view{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.paper p,.paper h2,.paper .caption{opacity:1;transform:none;transition:none}}
+
+
+/* Supplied transparent artwork used as page decoration, never as gallery slides. */
+#login{overflow:hidden}
+.login-kitten-decor{position:absolute;width:clamp(92px,24vw,150px);right:-22px;bottom:-24px;opacity:.96;pointer-events:none;transform:rotate(-7deg);filter:drop-shadow(0 8px 16px #16081166)}
+.login-card{position:relative;z-index:1}
+.hero{overflow:hidden}
+.decor{position:absolute;pointer-events:none;user-select:none;object-fit:contain;z-index:0;filter:drop-shadow(0 12px 18px #16081144)}
+.decor-lilies{width:clamp(130px,27vw,290px);left:-38px;top:7%;opacity:.82;transform:rotate(-14deg)}
+.decor-hibiscus{width:clamp(100px,22vw,230px);right:-28px;bottom:5%;opacity:.76;transform:rotate(15deg)}
+.hero-inner{position:relative;z-index:1}
+.decor-red-birthday{position:absolute;width:clamp(100px,22vw,190px);right:2%;top:12%;opacity:.25;transform:rotate(12deg)}
+@media(max-width:600px){
+ .decor-lilies{width:118px;left:-42px;top:3%;opacity:.56}
+ .decor-hibiscus{width:100px;right:-35px;bottom:3%;opacity:.55}
+ .decor-red-birthday{width:90px;right:-8px;top:4%;opacity:.18}
+ .login-kitten-decor{width:100px;right:-24px;bottom:-20px;opacity:.8}
+}
+
+
+.music-toggle{position:fixed;right:18px;bottom:18px;z-index:1000;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #f2c8d2;border-radius:999px;background:rgba(48,22,37,.92);color:#ffe8df;box-shadow:0 8px 28px #13081266;backdrop-filter:blur(12px);font:600 .9rem inherit;cursor:pointer}
+.music-toggle[hidden]{display:none}
+.music-toggle:active{transform:scale(.97)}
+.music-note{font-size:1.2rem;line-height:1}
+@media(max-width:600px){.music-toggle{right:12px;bottom:12px;padding:11px 14px;font-size:.82rem}}
+
+</style>
+</head>
+<body>
+<div id="login">
+ <div class="login-card">
+  <img class="login-kitten-decor" src="assets/decor-kitten.webp" alt="" aria-hidden="true">
+ <img class="login-flower" src="assets/purple-lilies.webp" alt="Purple lilies">
+ <div class="eyebrow">A little surprise for you</div>
+ <h1>Happy Birthday<br>Katyayni! </h1>
+ <p>A little surprise is waiting for you.</p>
+ <form id="birthdayLoginForm" novalidate>
+  <input id="pass" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password" required>
+  <button class="primary" id="loginBtn" type="submit">Enter</button>
+ </form>
+ <div class="error" id="loginError" aria-live="polite"></div>
+ </div>
+</div>
+
+<header class="hero">
+ <img class="decor decor-lilies" src="assets/decor-purple-lilies.webp" alt="" aria-hidden="true">
+ <img class="decor decor-hibiscus" src="assets/decor-hibiscus.webp" alt="" aria-hidden="true">
+ <div class="hero-inner">
+ <div class="eyebrow">A day made brighter because of you</div>
+ <h1>Happy Birthday,<span>Katyayni! </span></h1>
+ <p>First, pop a few balloons. Then enjoy your little birthday surprise.</p>
+ <img class="hero-art" src="assets/decor-birthday-script-transparent.png" alt="Happy Birthday decoration">
+ <br><a class="down" href="#balloons">LET'S CELEBRATE ↓</a>
+ </div>
+</header>
+
+<section class="section" id="balloons">
+ <div class="eyebrow">A tiny birthday tradition</div>
+ <h2>Pop the balloons! </h2>
+ <p class="sub">Tap or click every balloon and see what little birthday wishes are hiding inside.</p>
+ <div class="balloon-zone" id="balloonZone">
+ <button class="balloon" aria-label="Pop balloon"></button><button class="balloon" aria-label="Pop balloon"></button>
+ <button class="balloon" aria-label="Pop balloon"></button><button class="balloon" aria-label="Pop balloon"></button>
+ <button class="balloon" aria-label="Pop balloon"></button><button class="balloon" aria-label="Pop balloon"></button>
+ </div>
+ <div class="message-pop" id="popMessage" aria-live="polite">Your first wish is waiting… </div>
+</section>
+
+<section class="section gallery" id="memories">
+ <img class="decor decor-red-birthday" src="assets/decor-red-birthday.webp" alt="" aria-hidden="true">
+ <div class="eyebrow">A little birthday gallery</div><h2>Flowers, smiles & sweetness</h2>
+ <p class="sub">Your photos will gently slide by on their own. Swipe on your phone or use the arrows whenever you like.</p>
+ <div class="slider" id="slider">
+ <div class="slide active"><img src="assets/katyayni-memory-1.jpg" alt="Katyayni birthday memory 1"></div>
+ <div class="slide"><img src="assets/katyayni-memory-2.jpg" alt="Katyayni birthday memory 2"></div>
+ <div class="slide"><img src="assets/katyayni-memory-3.jpg" alt="Katyayni birthday memory 3"></div>
+ <div class="slide"><img src="assets/katyayni-memory-4.jpg" alt="Katyayni birthday memory 4"></div>
+ <div class="slide"><img src="assets/katyayni-memory-5.jpg" alt="Katyayni birthday memory 5"></div>
+ <div class="slide"><img src="assets/katyayni-memory-6.jpg" alt="Katyayni birthday memory 6"></div>
+ <div class="slide"><img src="assets/katyayni-memory-7.jpg" alt="Katyayni birthday memory 7"></div>
+ </div>
+ <div class="slider-controls"><button class="round" id="prev" aria-label="Previous photo">‹</button><div class="dots" id="dots"></div><button class="round" id="next" aria-label="Next photo">›</button></div>
+</section>
+
+<section class="section cake-section" id="cake">
+ <div class="eyebrow">Make a birthday wish</div><h2>A cake just for you </h2>
+ <p class="sub">Take a deep breath, make a wish, and tap the button to blow out your candle.</p>
+ <div class="cake-wrap">
+ <div class="cake" id="cakeShape">
+  <div class="candle"><div class="flame"></div><span class="smoke">〰</span></div>
+  <div class="cake-top"></div><div class="cake-body"></div><div class="icing"></div>
+ </div>
+ </div>
+ <button class="primary" id="blowBtn">Blow out the candle </button>
+ <p class="cake-note" id="cakeNote" aria-live="polite">Your wish deserves to come true. </p>
+</section>
+
+<section class="section game-section" id="game">
+ <div class="eyebrow">One little challenge before the letter</div>
+ <h2>Catch the birthday stars! ⭐</h2>
+ <p class="sub">Play the mini game and collect <strong>12 stars</strong> to unlock your letter. Move the basket with your finger on mobile, or use ← → on a keyboard.</p>
+ <div class="game-card">
+ <div class="scoreline"><span>⭐ Stars: <strong id="score">0</strong> / 12</span><span id="gameStatus">Ready?</span></div>
+ <canvas id="gameCanvas" width="720" height="330" aria-label="Catch falling stars game"></canvas>
+ <div class="game-actions"><button class="primary" id="startGame">Start game ▶</button><button class="round" id="leftBtn" aria-label="Move basket left">←</button><button class="round" id="rightBtn" aria-label="Move basket right">→</button></div>
+ <p class="game-help">Catch the glowing stars in your basket. Missed stars are okay—keep going! You can replay as many times as you like.</p>
+ </div>
+</section>
+
+<section id="letterArea">
+ <article class="paper">
+ <div style="text-align:center;color:#8d2c4b;letter-spacing:.3em">　　</div>
+ <h2>Happy Birthday,<br>Katyayni!</h2>
+ <div class="caption">A wish from the heart </div>
+ <p>May God always bless you and fill your life with endless happiness, success, and love.</p>
+ <p>It's funny how time flies. Back then, I knew a little 17-year-old girl, and now look at you! I don't know how much you've grown, or how smart, mature, and intelligent you've become, but for me, you'll always be that little, silly, cute baby. </p>
+ <p>All I want is to see you grow, achieve everything you've ever dreamed of, and live the happiest life possible. <strong>Dr. Katyayni</strong>, I know how hardworking you are. I also know that sometimes life gets difficult. Some days aren't the same, people change, and we have to face things we never expected. But I sincerely pray to God that you never have to go through anything that breaks your spirit. And whenever life gets difficult, remember that I'll be there if you ever need my help.</p>
+ <p>Maybe, for now, I'm just a stranger to you, but I still remember those little moments when we held hands and cared about each other's smiles. Some memories stay special, no matter how much time passes.</p>
+ <p>One little piece of advice: be a little more thoughtful about the people you trust and the intentions they carry. Not everyone deserves your kindness. People may get jealous, people may talk, but never let their opinions affect your happiness. <strong>Be strong, keep smiling,</strong> and never stop being the beautiful person you are.</p>
+ <p>I wish you a life full of beautiful surprises, endless opportunities, genuine people, and countless reasons to smile.</p>
+ <div style="text-align:center;color:#8d2c4b;margin:25px">　　</div>
+ <p class="closing">Happy Birthday once again to a beautiful woman.<br><strong>Keep growing, keep shining, and always stay happy.</strong> </p>
+ </article>
+</section>
+<footer>Made with warmth, memories & a little bit of magic </footer>
+
+<audio id="birthdaySong" preload="auto" loop>
+  <source src="assets/muqabil-aa.mp3" type="audio/mpeg">
+</audio>
+<button id="musicToggle" class="music-toggle" type="button" aria-label="Play birthday song" hidden>
+  <span class="music-note" aria-hidden="true">♫</span>
+  <span id="musicLabel">Play song</span>
+</button>
+
+<script>
+const $=s=>document.querySelector(s);
+const song=$('#birthdaySong'),musicToggle=$('#musicToggle'),musicLabel=$('#musicLabel');
+const setMusicState=playing=>{musicLabel.textContent=playing?'Pause song':'Play song';musicToggle.setAttribute('aria-label',playing?'Pause birthday song':'Play birthday song');musicToggle.classList.toggle('playing',playing);};
+musicToggle.addEventListener('click',async()=>{if(song.paused){try{await song.play();setMusicState(true);}catch(e){setMusicState(false);}}else{song.pause();setMusicState(false);}});
+$('#birthdayLoginForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const input=$('#pass'),value=(input.value||'').trim();
+ if(value!=='112'){
+  $('#loginError').textContent='Incorrect password. Please try again.';
+  input.value='';input.focus();return;
+ }
+ $('#login').classList.add('hide');
+ musicToggle.hidden=false;
+ try{await song.play();setMusicState(true);}catch(error){setMusicState(false);}
+ setTimeout(()=>$('#login').remove(),900);
+});
+
+// Balloon popping: every pop reveals a warm, friendly note.
+const wishes=['You deserve all the happiness in the world! ','Keep smiling, birthday girl! ','May your dreams find their way to you. ','You are stronger than you think. ','A little reminder: you are appreciated. ','Never stop being your lovely self. '];
+let popped=0;
+document.querySelectorAll('.balloon').forEach((b,i)=>b.addEventListener('click',()=>{
+ if(b.dataset.popped)return;b.dataset.popped='1';
+ const r=b.getBoundingClientRect(),zone=$('#balloonZone').getBoundingClientRect();
+ for(let j=0;j<7;j++){const s=document.createElement('span');s.className='burst';s.textContent=['','','','•'][j%4];s.style.left=(r.left-zone.left+r.width/2)+'px';s.style.top=(r.top-zone.top+r.height/2)+'px';s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.setProperty('--y',(Math.random()*-100-15)+'px');$('#balloonZone').appendChild(s);setTimeout(()=>s.remove(),950);}
+ b.animate([{transform:'scale(1)'},{transform:'scale(1.3)',opacity:1},{transform:'scale(.05)',opacity:0}],{duration:260,easing:'ease-out'}).onfinish=()=>b.remove();
+ $('#popMessage').textContent=wishes[i]||'Sending you a pocketful of birthday love! ';popped++;
+ if(popped===6)$('#popMessage').textContent='All popped! Sending you six big birthday hugs! ';
+}));
+
+// Personal photo slideshow: auto-advances, pauses while touched/hovered, supports swipe.
+const slides=[...document.querySelectorAll('.slide')],dots=$('#dots');let slideIndex=0,autoSlide;
+slides.forEach((_,i)=>{const d=document.createElement('span');d.className='dot'+(i===0?' on':'');dots.appendChild(d)});
+function showSlide(n){slideIndex=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===slideIndex));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===slideIndex))}
+function startAutoSlide(){clearInterval(autoSlide);autoSlide=setInterval(()=>showSlide(slideIndex+1),3600)}
+function pauseAutoSlide(){clearInterval(autoSlide)}
+$('#prev').onclick=()=>{showSlide(slideIndex-1);startAutoSlide()};
+$('#next').onclick=()=>{showSlide(slideIndex+1);startAutoSlide()};
+let touchX=0;
+$('#slider').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;pauseAutoSlide()},{passive:true});
+$('#slider').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>40)showSlide(slideIndex+(dx<0?1:-1));startAutoSlide()},{passive:true});
+$('#slider').addEventListener('mouseenter',pauseAutoSlide);
+$('#slider').addEventListener('mouseleave',startAutoSlide);
+startAutoSlide();
+
+// Candle interaction.
+$('#blowBtn').onclick=()=>{if($('#cakeShape').classList.contains('out')){ $('#cakeShape').classList.remove('out');$('#blowBtn').textContent='Blow out the candle ';$('#cakeNote').textContent='Make another wish! ';}else{$('#cakeShape').classList.add('out');$('#blowBtn').textContent='Light the candle again';$('#cakeNote').textContent='Wish sent into the universe. May it come true! ';}};
+
+// Reveal each line of the letter as it enters the screen while scrolling.
+const letterBits=[...document.querySelectorAll('#letterArea .paper h2, #letterArea .paper .caption, #letterArea .paper p')];
+if('IntersectionObserver' in window){
+ const letterObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');letterObserver.unobserve(entry.target)}});
+ },{threshold:0.12,rootMargin:'0px 0px -35px 0px'});
+ letterBits.forEach(el=>letterObserver.observe(el));
+}else{letterBits.forEach(el=>el.classList.add('in-view'));}
+
+// Catch stars game: responsive canvas, visible stars, and forgiving basket collision.
+const canvas=$('#gameCanvas'),ctx=canvas.getContext('2d');
+let running=false,score=0,basket=0,stars=[],last=0,spawn=0,raf=0,keys={};
+
+function resizeCanvas(){
+ const dpr=Math.min(window.devicePixelRatio||1,2),rect=canvas.getBoundingClientRect();
+ canvas.width=Math.round(rect.width*dpr);
+ canvas.height=Math.round(rect.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ basket=Math.max(45,Math.min(basket||rect.width/2,rect.width-45));
+ drawGame();
+}
+function starPath(radius){
+ ctx.beginPath();
+ for(let i=0;i<10;i++){
+  const angle=-Math.PI/2+i*Math.PI/5, r=i%2===0?radius:radius*.43;
+  const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.closePath();
+}
+function drawGame(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='#ffffff18';
+ for(let i=0;i<30;i++){ctx.beginPath();ctx.arc((i*97)%w,(i*61)%h,1.3,0,Math.PI*2);ctx.fill();}
+ stars.forEach(s=>{
+  ctx.save();ctx.translate(s.x,s.y);ctx.shadowColor='#ffe69a';ctx.shadowBlur=18;
+  ctx.fillStyle='#ffe89a';starPath(12);ctx.fill();ctx.restore();
+ });
+ ctx.save();ctx.translate(basket,h-23);ctx.shadowColor='#ffb6cb';ctx.shadowBlur=16;
+ ctx.fillStyle='#f4a8bd';ctx.beginPath();ctx.moveTo(-42,-17);ctx.lineTo(42,-17);
+ ctx.lineTo(31,8);ctx.quadraticCurveTo(0,20,-31,8);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#ffe5e8';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+}
+function endGame(win){
+ running=false;cancelAnimationFrame(raf);
+ $('#gameStatus').textContent=win?'Letter unlocked!':'Try again';
+ $('#startGame').textContent=win?'Play again':'Try again';
+ if(win){$('#letterArea').classList.add('show');setTimeout(()=>$('#letterArea').scrollIntoView({behavior:'smooth'}),500);}
+}
+function loop(t){
+ if(!running)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,dt=Math.min((t-last)/16.67||1,2);last=t;
+ spawn+=dt;
+ if(spawn>30){stars.push({x:18+Math.random()*(w-36),y:-15,speed:2.2+Math.random()*1.4});spawn=0;}
+ if(keys.ArrowLeft)basket-=6*dt;
+ if(keys.ArrowRight)basket+=6*dt;
+ basket=Math.max(45,Math.min(w-45,basket));
+ let caught=0;
+ stars=stars.filter(s=>{
+  s.y+=s.speed*dt;
+  // Catch when the star reaches the open top of the basket.
+  if(s.y>=h-58&&s.y<=h-12&&Math.abs(s.x-basket)<54){caught++;return false;}
+  return s.y<h+20;
+ });
+ if(caught){
+  score+=caught;$('#score').textContent=score;
+  if(score>=12){endGame(true);drawGame();return;}
+ }
+ drawGame();
+ if(running)raf=requestAnimationFrame(loop);
+}
+function startGame(){
+ score=0;stars=[];spawn=0;running=true;last=performance.now();
+ $('#score').textContent='0';$('#gameStatus').textContent='Catch them!';
+ $('#startGame').textContent='Restart';$('#letterArea').classList.remove('show');
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+$('#startGame').onclick=startGame;
+document.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){keys[e.key]=true;e.preventDefault();}
+});
+document.addEventListener('keyup',e=>keys[e.key]=false);
+function moveBasket(e){const r=canvas.getBoundingClientRect();basket=e.clientX-r.left;}
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);moveBasket(e);});
+canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')moveBasket(e);});
+$('#leftBtn').onclick=()=>{basket=Math.max(45,basket-55);drawGame();};
+$('#rightBtn').onclick=()=>{basket=Math.min(canvas.clientWidth-45,basket+55);drawGame();};
+addEventListener('resize',resizeCanvas);
+resizeCanvas();
+</script>
+
+</body></html>

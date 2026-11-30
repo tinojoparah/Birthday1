@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: katyayni-birthday
+    runtime: static
+    buildCommand: "echo 'No build required for this static site'"
+    staticPublishPath: .
